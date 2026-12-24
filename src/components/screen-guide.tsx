@@ -77,7 +77,7 @@ export function ScreenGuide() {
               {["Placed", "Packed", "Shipped", "Delivered"].map((step, i) => (
                 <span key={step}>
                   <i
-                    className={`mb-2 block h-1.5 rounded-full ${i < 3 ? "bg-success" : "bg-line"}`}
+                    className={`mb-2 block h-1.5 rounded-full ${i < 3 ? "bg-brand" : "bg-line"}`}
                   />
                   <span className={i === 2 ? "font-semibold" : "text-muted"}>
                     {step}
@@ -105,9 +105,9 @@ export function ScreenGuide() {
 
       </div>
 
-      <div className="relative mx-3 -mt-3 rounded-2xl border border-accent bg-elevated p-4 sm:mx-8 sm:p-5">
+      <div className="relative mx-3 -mt-3 rounded-2xl border border-brand bg-elevated p-4 sm:mx-8 sm:p-5">
         <p aria-live="polite" className="flex min-h-13 gap-3 text-[0.9375rem] leading-snug">
-          <Headset aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+          <Headset aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand" />
           {active.tip}
         </p>
         <div role="group" aria-label="Choose an example question" className="mt-3.5 flex flex-wrap gap-2">

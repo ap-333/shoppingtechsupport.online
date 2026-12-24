@@ -84,7 +84,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-xl border border-success p-6">
+      <div role="status" className="rounded-xl border border-accent p-6">
         <p className="text-lg font-semibold">Your message was delivered.</p>
         <p className="mt-2 text-muted">
           If your question is urgent, call {businessConfig.phoneDisplay}.

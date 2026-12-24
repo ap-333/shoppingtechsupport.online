@@ -9,7 +9,7 @@ export function MobileCallBar() {
     >
       <a
         href={telHref}
-        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-[0.9375rem] font-semibold text-canvas"
+        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-3 text-[0.9375rem] font-semibold text-canvas"
       >
         <Phone aria-hidden="true" className="size-4 shrink-0" />
         Need Assistance? Call {businessConfig.phoneDisplay}

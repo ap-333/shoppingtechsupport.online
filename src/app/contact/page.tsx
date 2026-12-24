@@ -21,7 +21,7 @@ async function ConfiguredForm() {
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Connect With Shopping Tech Support">
+      <PageHero scene="phone" title="Connect With Shopping Tech Support">
         <p>
           Calling is the quickest way to talk through what&apos;s on your
           screen. We&apos;re an independent service, not the support department

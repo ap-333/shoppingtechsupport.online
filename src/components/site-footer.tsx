@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { businessConfig, footerDisclosure, telHref } from "@/config/business";
 import { footerNav } from "@/config/navigation";
 import { Logo } from "./logo";
+import { MotionToggle } from "./motion-toggle";
 
 async function currentYear() {
   "use cache";
@@ -57,6 +58,9 @@ export async function SiteFooter() {
           © {year} {businessConfig.brandName}. Parent company:{" "}
           {businessConfig.parentCompany}.
         </p>
+        <div className="mt-6">
+          <MotionToggle />
+        </div>
       </div>
     </footer>
   );

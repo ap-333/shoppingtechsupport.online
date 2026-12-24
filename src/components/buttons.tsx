@@ -13,19 +13,22 @@ export function CallButton({
   children = `Call ${businessConfig.phoneDisplay}`,
   label,
   compact = false,
+  onBrand = false,
   className = "",
 }: {
   children?: ReactNode;
   /** Accessible name, needed only when the visible text omits the number. */
   label?: string;
   compact?: boolean;
+  /** For use on a yellow background. */
+  onBrand?: boolean;
   className?: string;
 }) {
   return (
     <a
       href={telHref}
       aria-label={label}
-      className={`${base} ${compact ? compactSize : regular} bg-accent text-canvas hover:bg-accent-hover ${className}`}
+      className={`${base} ${compact ? compactSize : regular} ${onBrand ? "bg-canvas text-brand hover:bg-elevated" : "bg-brand text-canvas hover:bg-brand-hover"} ${className}`}
     >
       <Phone aria-hidden="true" className={`size-[1.125rem] shrink-0 ${compact ? "max-[24rem]:hidden" : ""}`} />
       <span>{children}</span>

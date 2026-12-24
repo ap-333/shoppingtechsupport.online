@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#08090B",
+          background: "#000000",
           color: "#F5F7FA",
         }}
       >
@@ -24,12 +24,12 @@ export default function OpenGraphImage() {
           <svg width="64" height="64" viewBox="0 0 36 36" fill="none">
             <path
               d="M7.5 13.5h21l1.6 15.2a2.6 2.6 0 0 1-2.6 2.8h-19a2.6 2.6 0 0 1-2.6-2.8z"
-              stroke="#F5F7FA"
+              stroke="#FFCC00"
               strokeWidth="2.2"
             />
-            <path d="M12 19v-6.5a6 6 0 0 1 12 0V19" stroke="#4C91FF" strokeWidth="2.2" />
-            <circle cx="12" cy="20.5" r="2.6" fill="#4C91FF" />
-            <circle cx="24" cy="20.5" r="2.6" fill="#4C91FF" />
+            <path d="M12 19v-6.5a6 6 0 0 1 12 0V19" stroke="#39FF14" strokeWidth="2.2" />
+            <circle cx="12" cy="20.5" r="2.6" fill="#39FF14" />
+            <circle cx="24" cy="20.5" r="2.6" fill="#39FF14" />
           </svg>
           {businessConfig.brandName}
         </div>

@@ -2,8 +2,13 @@ import Link from "next/link";
 import { AccordionItem } from "@/components/accordion-item";
 import { CallButton, LinkButton } from "@/components/buttons";
 import { CtaBand } from "@/components/cta-band";
+import {
+  IndependentBadge,
+  IndependentMark,
+} from "@/components/independent-badge";
 import { RelationshipDiagram } from "@/components/relationship-diagram";
 import { ScopeColumns } from "@/components/scope-columns";
+import { DeliveryRoute, Scene } from "@/components/scene";
 import { ScreenGuide } from "@/components/screen-guide";
 import { ServiceIcon } from "@/components/service-icon";
 import { businessConfig } from "@/config/business";
@@ -55,7 +60,7 @@ const processSteps = [
 export default function HomePage() {
   return (
     <>
-      <section className="border-b border-line">
+      <section className="overflow-x-clip border-b border-line">
         <div className="shell grid items-center gap-14 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
             <p className="text-sm font-semibold tracking-wide text-muted">
@@ -73,12 +78,21 @@ export default function HomePage() {
               <CallButton />
               <LinkButton href="/services">Explore Our Services</LinkButton>
             </div>
-            <p className="mt-5 text-[0.9375rem] leading-normal text-muted">
-              Independent assistance service. Not affiliated with any retailer
-              or marketplace.
-            </p>
+            <div className="mt-8 flex max-w-md items-center gap-4">
+              <IndependentMark className="size-16 shrink-0" />
+              <div className="leading-snug">
+                <p className="font-semibold">Independent Support</p>
+                <p className="mt-1 text-[0.9375rem] text-muted">
+                  Independent assistance service. Not affiliated with any
+                  retailer or marketplace.
+                </p>
+              </div>
+            </div>
           </div>
-          <ScreenGuide />
+          <div>
+            <DeliveryRoute className="-mb-2" />
+            <ScreenGuide />
+          </div>
         </div>
       </section>
 
@@ -87,8 +101,17 @@ export default function HomePage() {
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <li key={service.id} className="flex flex-col bg-card p-6 sm:p-8">
-              <ServiceIcon name={service.icon} />
-              <h3 className="mt-6 text-xl">{service.cardTitle}</h3>
+              <Scene
+                name={service.icon}
+                className="mx-auto mb-7 aspect-[4/3] w-full max-w-60"
+              />
+              <h3 className="flex items-center gap-3 text-xl">
+                <ServiceIcon
+                  name={service.icon}
+                  className="size-6 shrink-0 text-brand"
+                />
+                {service.cardTitle}
+              </h3>
               <p className="mt-3 flex-1 text-muted">{service.cardText}</p>
               <Link
                 href={`/services#${service.id}`}
@@ -130,11 +153,13 @@ export default function HomePage() {
           {processSteps.map(({ title, text }, index) => (
             <li key={title}>
               <div aria-hidden="true" className="flex items-center gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-accent text-lg font-bold">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-canvas text-lg font-bold">
                   {index + 1}
                 </span>
                 {index < processSteps.length - 1 && (
-                  <span className="hidden h-0.5 flex-1 bg-line md:block" />
+                  <span className="motion relative hidden h-0.5 flex-1 bg-line md:block">
+                    <i className="m-line absolute -top-1 left-1/2 size-2.5 rounded-full bg-accent" />
+                  </span>
                 )}
               </div>
               <h3 className="mt-5 text-xl">{title}</h3>
@@ -159,24 +184,27 @@ export default function HomePage() {
       </section>
 
       <section className="section-y shell">
-        <div className="max-w-3xl">
-          <h2 className="text-title">
-            Independent Assistance. Clear Expectations.
-          </h2>
-          <div className="mt-5 space-y-4 text-lg text-muted">
-            <p>
-              Shopping Tech Support is an independent service. We do not
-              represent the official customer service department of any retailer,
-              marketplace, or shipping provider.
-            </p>
-            <p>
-              You may need to contact the relevant platform directly for
-              account-specific changes, refunds, payment issues, or order
-              modifications.
-            </p>
+        <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-14">
+          <div className="max-w-3xl">
+            <h2 className="text-title">
+              Independent Assistance. Clear Expectations.
+            </h2>
+            <div className="mt-5 space-y-4 text-lg text-muted">
+              <p>
+                Shopping Tech Support is an independent service. We do not
+                represent the official customer service department of any retailer,
+                marketplace, or shipping provider.
+              </p>
+              <p>
+                You may need to contact the relevant platform directly for
+                account-specific changes, refunds, payment issues, or order
+                modifications.
+              </p>
+            </div>
           </div>
+          <IndependentBadge className="mx-auto w-56 shrink-0 md:mx-0 lg:w-64" />
         </div>
-        <div className="mt-10">
+        <div className="mt-12">
           <RelationshipDiagram />
         </div>
       </section>

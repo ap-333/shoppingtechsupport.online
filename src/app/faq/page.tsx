@@ -26,7 +26,11 @@ const faqSchema = {
 export default function FaqPage() {
   return (
     <>
-      <PageHero title="Frequently Asked Questions" actions={<CallButton />}>
+      <PageHero
+        scene="question"
+        title="Frequently Asked Questions"
+        actions={<CallButton />}
+      >
         <p>What we can do, what we can&apos;t, and who to contact instead.</p>
       </PageHero>
       <div className="shell py-12 md:py-16">

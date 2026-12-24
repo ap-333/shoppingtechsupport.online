@@ -52,7 +52,8 @@ Also:
 | `src/components/` | Shared components |
 | `src/app/` | Pages, sitemap, robots and social image |
 | `src/lib/` | Metadata, search, consent and form validation |
-| `src/styles/globals.css` | Colors, type and base styles |
+| `src/components/scene.tsx` | Animated service illustrations |
+| `src/styles/globals.css` | Colors, type, base styles and animation |
 
 The phone number lives only in `business.ts`. `check:launch` reports any file
 that types it in directly.

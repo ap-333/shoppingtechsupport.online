@@ -9,7 +9,7 @@ export function ScopeColumns() {
         <ul className="mt-6 space-y-4">
           {canHelp.map((item) => (
             <li key={item} className="flex gap-3.5 leading-snug">
-              <Check aria-hidden="true" className="size-5 shrink-0 text-success" />
+              <Check aria-hidden="true" className="size-5 shrink-0 text-accent" />
               {item}
             </li>
           ))}

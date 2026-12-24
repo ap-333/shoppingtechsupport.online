@@ -19,6 +19,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        scene="guide"
         title="Independent Help for Everyday Digital Shopping Questions"
         actions={
           <>

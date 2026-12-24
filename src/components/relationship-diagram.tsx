@@ -42,9 +42,9 @@ function Node({
 }) {
   return (
     <div
-      className={`rounded-xl border p-5 ${primary ? "border-accent bg-elevated" : "border-line bg-card"}`}
+      className={`rounded-xl border p-5 ${primary ? "border-brand bg-elevated" : "border-line bg-card"}`}
     >
-      <span aria-hidden="true" className={primary ? "text-accent" : "text-muted"}>
+      <span aria-hidden="true" className={primary ? "text-brand" : "text-muted"}>
         {icon}
       </span>
       <p className="mt-3 leading-tight font-semibold">{title}</p>
@@ -58,8 +58,10 @@ function Line({ label }: { label: string }) {
     <div className="flex items-center gap-3 py-2 pl-8 md:flex-col md:justify-center md:gap-2 md:p-0">
       <span
         aria-hidden="true"
-        className="h-9 w-0.5 bg-accent md:order-2 md:h-0.5 md:w-full"
-      />
+        className="motion relative h-9 w-0.5 bg-accent/40 md:order-2 md:h-0.5 md:w-full"
+      >
+        <i className="m-line m-line-stacked absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
+      </span>
       <span className="text-center text-sm leading-tight text-muted">{label}</span>
     </div>
   );

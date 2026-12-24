@@ -16,6 +16,7 @@ export default function TechnicalAssistancePage() {
   return (
     <>
       <PageHero
+        scene="technical"
         title="Technical Guidance for Everyday Online Shopping"
         actions={
           <>
@@ -36,7 +37,7 @@ export default function TechnicalAssistancePage() {
           className="rounded-2xl border border-line bg-raised p-6 sm:p-8"
         >
           <h2 id="safety-heading" className="flex items-center gap-3 text-xl">
-            <ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-success" />
+            <ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-accent" />
             Stay safe while you troubleshoot
           </h2>
           <ul className="mt-4 grid list-disc gap-x-12 gap-y-2 pl-5 text-muted md:grid-cols-2">
@@ -59,7 +60,7 @@ export default function TechnicalAssistancePage() {
                 <p className="mt-4 text-muted">{guide.intro}</p>
               </div>
               <div>
-                <ol className="list-decimal space-y-3.5 pl-6 marker:font-semibold marker:text-accent">
+                <ol className="list-decimal space-y-3.5 pl-6 marker:font-semibold marker:text-brand">
                   {guide.steps.map((step) => (
                     <li key={step} className="pl-2">
                       {step}

@@ -16,6 +16,7 @@ export default function HelpdeskPage() {
   return (
     <>
       <PageHero
+        scene="helpdesk"
         title="Your Independent Online Shopping Helpdesk"
         actions={<CallButton />}
       >

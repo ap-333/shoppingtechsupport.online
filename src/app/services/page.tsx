@@ -2,6 +2,7 @@ import { Check, X } from "lucide-react";
 import { CallButton, LinkButton } from "@/components/buttons";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
+import { Scene } from "@/components/scene";
 import { ServiceIcon } from "@/components/service-icon";
 import { businessConfig } from "@/config/business";
 import { services } from "@/content/services";
@@ -18,6 +19,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        scene="purchase"
         title="Online Shopping and Technical Assistance Services"
         actions={<CallButton />}
       >
@@ -49,11 +51,22 @@ export default function ServicesPage() {
         <div className="space-y-20">
           {services.map((service) => (
             <section key={service.id} id={service.id}>
-              <ServiceIcon name={service.icon} className="size-9" />
-              <h2 className="text-title mt-5">{service.title}</h2>
-              <p className="mt-4 max-w-[62ch] text-lg text-muted">
-                {service.summary}
-              </p>
+              <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+                <div>
+                  <ServiceIcon
+                    name={service.icon}
+                    className="size-9 text-brand"
+                  />
+                  <h2 className="text-title mt-5">{service.title}</h2>
+                  <p className="mt-4 max-w-[62ch] text-lg text-muted">
+                    {service.summary}
+                  </p>
+                </div>
+                <Scene
+                  name={service.icon}
+                  className="aspect-[4/3] w-52 shrink-0 lg:w-64"
+                />
+              </div>
 
               <div className="mt-8 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
                 <div className="bg-card p-6 sm:p-7">
@@ -63,7 +76,7 @@ export default function ServicesPage() {
                       <li key={item} className="flex gap-3 leading-snug">
                         <Check
                           aria-hidden="true"
-                          className="size-5 shrink-0 text-success"
+                          className="size-5 shrink-0 text-accent"
                         />
                         {item}
                       </li>
