@@ -1,0 +1,91 @@
+import { LegalPage, TextLink } from "@/components/legal-page";
+import { PendingDetail } from "@/components/pending-detail";
+import { businessConfig } from "@/config/business";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Advertiser Disclosure",
+  description:
+    "How Shopping Tech Support uses paid search advertising, what our ads do and don't mean, and how any compensation is disclosed.",
+  path: "/advertiser-disclosure",
+});
+
+export default function AdvertiserDisclosurePage() {
+  return (
+    <LegalPage
+      title="Advertiser Disclosure"
+      intro="You may have reached this website through an ad. This page explains who paid for it and what it does and doesn't mean."
+      sections={[
+        {
+          id: "paid-search",
+          title: "We may use paid advertising",
+          body: (
+            <p>
+              This website may receive visitors through paid search advertising.
+              Those ads promote {businessConfig.brandName}, an independent
+              assistance service whose parent company is{" "}
+              {businessConfig.parentCompany}.
+            </p>
+          ),
+        },
+        {
+          id: "no-relationship",
+          title: "An ad isn't an official relationship",
+          body: (
+            <p>
+              Seeing our ad beside search results doesn&apos;t mean that a
+              retailer, marketplace, payment provider, shipping company or search
+              engine endorses us or works with us. We have no official connection
+              to any of them. Our{" "}
+              <TextLink href="/disclaimer">
+                Independent Service Disclaimer
+              </TextLink>{" "}
+              has the details.
+            </p>
+          ),
+        },
+        {
+          id: "identity",
+          title: "How we identify ourselves",
+          body: (
+            <p>
+              Every page of this website shows our own name and states that we are
+              independent. The footer on each page links to our disclaimer, terms
+              and privacy information.
+            </p>
+          ),
+        },
+        {
+          id: "compensation",
+          title: "Referral and affiliate compensation",
+          body: (
+            <>
+              <p>
+                Compensation: <PendingDetail field="compensation" />
+              </p>
+              <p>
+                If we&apos;re paid for referring you to another company&apos;s
+                product or service, that should be made clear to you where the
+                referral appears.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "measurement",
+          title: "Measuring our ads",
+          body: (
+            <p>
+              Our{" "}
+              <TextLink href="/privacy-policy#advertising">Privacy Policy</TextLink>{" "}
+              explains what information may be used to measure advertising, and
+              the{" "}
+              <TextLink href="/do-not-sell">privacy choices page</TextLink> lets
+              you opt out.
+            </p>
+          ),
+        },
+      ]}
+    />
+  );
+}
