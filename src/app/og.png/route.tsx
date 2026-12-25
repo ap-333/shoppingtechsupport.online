@@ -2,11 +2,12 @@ import { ImageResponse } from "next/og";
 import { logoShapes } from "@/components/logo";
 import { businessConfig } from "@/config/business";
 
-export const alt = `${businessConfig.brandName}: independent online shopping assistance`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
 
-export default function OpenGraphImage() {
+const size = { width: 1200, height: 630 };
+
+/** Social sharing image, written to /og.png at build time. */
+export function GET() {
   return new ImageResponse(
     (
       <div

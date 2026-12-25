@@ -17,8 +17,8 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Local development at http://localhost:3000 |
-| `npm run build` | Production build |
-| `npm start` | Serves the production build |
+| `npm run build` | Exports the finished site to `out/` |
+| `npm start` | Serves `out/` locally |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint |
 | `npm run check:launch` | Lists business details still missing |
@@ -60,18 +60,15 @@ that types it in directly.
 
 ## Contact form
 
-The form is disabled, with a visible notice, until `CONTACT_WEBHOOK_URL` is set
-on the server. Use an HTTPS endpoint that accepts a JSON POST and returns a 2xx
-status only once it has accepted the message. The form reports success only after
-that response.
+The form is disabled, with a visible notice, until `NEXT_PUBLIC_CONTACT_ENDPOINT`
+is set. The site has no server, so use a form service that accepts a JSON POST
+from the browser, allows this domain (CORS), returns a 2xx status only once it
+has accepted the message, and does its own spam filtering and rate limiting.
+Name that service in `legalDetails.dataSharing`.
 
-Fields sent: `name`, `email`, `category`, `message`, `privacyPolicyAccepted`,
-`submittedAt`.
+Fields sent: `name`, `email`, `category`, `message`, `privacyPolicyAccepted`.
 
-Spam protection: hidden field, minimum fill time, same-origin check and a limit
-of five messages per ten minutes per IP address. The limit is held in memory per
-server instance, so add one at your host or CDN if you run several. It reads
-`X-Forwarded-For`, so run behind a proxy that sets that header.
+The browser also applies a hidden field and a minimum fill time.
 
 ## Tracking
 
@@ -90,6 +87,15 @@ loads until one is set. Rebuild after changing them.
 
 ## Deploy
 
-Needs a Node.js host because of the contact endpoint: a platform with Next.js
-support, or your own server with `npm ci && npm run build && npm start` behind an
-HTTPS proxy. Set environment variables at the host, then point the domain at it.
+The site is exported as plain files and hosted on GitHub Pages at
+https://shoppingtechsupport.online.
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which type-checks,
+lints, builds and publishes `out/`. A failed check leaves the live site as it was.
+
+To switch on tracking or the contact form, add the matching name from
+`.env.example` under Settings > Secrets and variables > Actions > Variables, then
+run the workflow again. These values are public in the finished site.
+
+GitHub Pages can't send custom security headers. Put a CDN in front of the site
+if you need them.

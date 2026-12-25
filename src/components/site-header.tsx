@@ -10,7 +10,7 @@ import { CallButton } from "./buttons";
 import { Logo } from "./logo";
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 

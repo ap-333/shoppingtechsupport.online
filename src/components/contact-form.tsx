@@ -25,7 +25,16 @@ const inputClass =
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
-export function ContactForm({ enabled }: { enabled: boolean }) {
+/**
+ * HTTPS address of a form service that accepts a JSON POST from the browser.
+ * It is public, so it must never contain a secret. The form stays disabled
+ * while it is empty.
+ */
+const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+const enabled = endpoint !== "";
+const MIN_FILL_MS = 3000;
+
+export function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -54,30 +63,43 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
     const found = validateContact(values);
     if (Object.keys(found).length > 0) return showErrors(found);
 
-    const website = new FormData(event.currentTarget).get("website");
     setErrors({});
+    // Spam checks: a hidden field people never see, and a minimum fill time.
+    const trap = new FormData(event.currentTarget).get("website");
+    const elapsed = Date.now() - (startedAt.current ?? Date.now());
+    if (trap || elapsed < MIN_FILL_MS) {
+      setFailure("This message looked automated. Wait a moment and retry.");
+      setStatus("failed");
+      return;
+    }
+
     setStatus("sending");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          ...values,
-          website,
-          elapsedMs: Date.now() - (startedAt.current ?? Date.now()),
+          name: values.name.trim(),
+          email: values.email.trim(),
+          category: values.category,
+          message: values.message.trim(),
+          privacyPolicyAccepted: true,
         }),
+        signal: AbortSignal.timeout(10_000),
       });
-      const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok === true) {
+      // Only a success status from the form service counts as delivered.
+      if (response.ok) {
         setStatus("sent");
         setValues(empty);
         startedAt.current = null;
         return;
       }
-      if (result?.errors) showErrors(result.errors);
-      setFailure(result?.error ?? "We couldn't confirm that your message was delivered.");
+      setFailure("The message service didn't accept your message.");
     } catch {
-      setFailure("We couldn't reach the server. Check your connection.");
+      setFailure("We couldn't confirm that your message was delivered.");
     }
     setStatus("failed");
   }

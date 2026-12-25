@@ -1,19 +1,11 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { businessConfig, footerDisclosure, telHref } from "@/config/business";
 import { footerNav } from "@/config/navigation";
+import { CurrentYear } from "./current-year";
 import { Logo } from "./logo";
 import { MotionToggle } from "./motion-toggle";
 
-async function currentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
-export async function SiteFooter() {
-  const year = await currentYear();
-
+export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-raised pb-24 md:pb-0">
       <div className="shell grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr]">
@@ -55,7 +47,8 @@ export async function SiteFooter() {
       <div className="shell border-t border-line py-8 text-[0.9375rem] leading-relaxed text-muted">
         <p className="max-w-[80ch]">{footerDisclosure}</p>
         <p className="mt-5">
-          © {year} {businessConfig.brandName}. Parent company:{" "}
+          © <CurrentYear builtIn={new Date().getFullYear()} />{" "}
+          {businessConfig.brandName}. Parent company:{" "}
           {businessConfig.parentCompany}.
         </p>
         <div className="mt-6">

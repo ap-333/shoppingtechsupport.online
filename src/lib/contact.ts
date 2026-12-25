@@ -32,7 +32,7 @@ function containsCardNumber(text: string): boolean {
   });
 }
 
-/** Shared by the form and the API route so both apply the same rules. */
+/** Checks the contact form before anything is sent. */
 export function validateContact(values: ContactValues): ContactErrors {
   const errors: ContactErrors = {};
   const name = values.name.trim();

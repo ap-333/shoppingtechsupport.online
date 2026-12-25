@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import { connection } from "next/server";
 import { CallButton } from "@/components/buttons";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
@@ -11,12 +9,6 @@ export const metadata = pageMetadata({
   description: `Call Shopping Tech Support at ${businessConfig.phoneDisplay} for independent, general guidance on online shopping navigation and technical questions.`,
   path: "/contact",
 });
-
-/** Read at request time so the form follows the live server setting. */
-async function ConfiguredForm() {
-  await connection();
-  return <ContactForm enabled={Boolean(process.env.CONTACT_WEBHOOK_URL)} />;
-}
 
 export default function ContactPage() {
   return (
@@ -62,11 +54,7 @@ export default function ContactPage() {
         </section>
         <section>
           <h2 className="mb-6 text-2xl">Send a message</h2>
-          <Suspense
-            fallback={<p className="text-muted">Loading the contact form…</p>}
-          >
-            <ConfiguredForm />
-          </Suspense>
+          <ContactForm />
         </section>
       </div>
     </>
