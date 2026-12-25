@@ -60,7 +60,7 @@ function Line({ label }: { label: string }) {
         aria-hidden="true"
         className="motion relative h-9 w-0.5 bg-accent/40 md:order-2 md:h-0.5 md:w-full"
       >
-        <i className="m-line m-line-stacked absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
+        <i className="m-line m-line-stacked" />
       </span>
       <span className="text-center text-sm leading-tight text-muted">{label}</span>
     </div>

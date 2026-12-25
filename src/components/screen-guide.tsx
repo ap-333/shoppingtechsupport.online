@@ -36,7 +36,7 @@ export function ScreenGuide() {
 
   const spot = (id: GuideId) =>
     `rounded-lg outline-2 outline-offset-4 transition-[outline-color,opacity] duration-200 ${
-      id === activeId ? "outline-accent" : "opacity-55 outline-transparent"
+      id === activeId ? "outline-accent" : "opacity-75 outline-transparent"
     }`;
 
   return (

@@ -171,7 +171,7 @@ export default function HomePage() {
                 </span>
                 {index < processSteps.length - 1 && (
                   <span className="motion relative w-0.5 flex-1 bg-line max-md:mb-2 md:h-0.5 md:w-auto">
-                    <i className="m-line m-line-stacked absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
+                    <i className="m-line m-line-stacked" />
                   </span>
                 )}
               </div>

@@ -213,20 +213,45 @@
   offset-distance: 50%;
   animation: m-travel 6s ease-in-out infinite;
 }
+/*
+ * A dot that runs along a line. The element is as long as the line and slides
+ * by its own length, so the browser never has to redo the page layout.
+ */
 .m-line {
+  position: absolute;
+  inset: 0;
+  transform: translateX(50%);
   animation: m-line 3.4s ease-in-out infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    translate: -50% -50%;
+  }
 }
 
 /* The relationship diagram stacks on small screens, so its dots move down. */
 @media (width < 48rem) {
   .m-line-stacked {
+    transform: translateY(50%);
     animation-name: m-line-down;
+
+    &::before {
+      top: 0;
+      left: 50%;
+    }
   }
 }
 
 @keyframes m-line-down {
   0% {
-    top: 0;
+    transform: translateY(0);
     opacity: 0;
   }
   15%,
@@ -234,7 +259,7 @@
     opacity: 1;
   }
   100% {
-    top: 100%;
+    transform: translateY(100%);
     opacity: 0;
   }
 }
@@ -350,7 +375,7 @@
 }
 @keyframes m-line {
   0% {
-    left: 0;
+    transform: translateX(0);
     opacity: 0;
   }
   15%,
@@ -358,7 +383,7 @@
     opacity: 1;
   }
   100% {
-    left: 100%;
+    transform: translateX(100%);
     opacity: 0;
   }
 }
