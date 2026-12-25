@@ -1,5 +1,4 @@
 import { CallButton } from "@/components/buttons";
-import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
 import { businessConfig, telHref } from "@/config/business";
 import { pageMetadata } from "@/lib/metadata";
@@ -38,8 +37,10 @@ export default function ContactPage() {
               Call Now
             </CallButton>
           </div>
-          <h3 className="mt-10 text-lg">Before you call</h3>
-          <ul className="mt-3 list-disc space-y-2.5 pl-5 text-muted">
+        </section>
+        <section className="lg:py-9">
+          <h2 className="text-2xl">Before you call</h2>
+          <ul className="mt-4 list-disc space-y-2.5 pl-5 text-muted">
             <li>Open the page you&apos;re asking about, if you can.</li>
             <li>Note any error message word for word.</li>
             <li>
@@ -51,10 +52,6 @@ export default function ContactPage() {
               you bought from.
             </li>
           </ul>
-        </section>
-        <section>
-          <h2 className="mb-6 text-2xl">Send a message</h2>
-          <ContactForm />
         </section>
       </div>
     </>

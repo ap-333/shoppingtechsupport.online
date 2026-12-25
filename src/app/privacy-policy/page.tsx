@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Shopping Tech Support handles contact form details, call information, cookies, analytics and privacy requests.",
+    "How Shopping Tech Support handles call information, cookies, analytics and privacy requests.",
   path: "/privacy-policy",
 });
 
@@ -43,8 +43,8 @@ export default function PrivacyPolicyPage() {
           body: (
             <ul>
               <li>
-                <strong>Information you give us,</strong> such as what you write
-                in the contact form or tell us during a call.
+                <strong>Information you give us,</strong> such as what you tell
+                us during a call.
               </li>
               <li>
                 <strong>Technical information,</strong> such as your IP address,
@@ -56,24 +56,6 @@ export default function PrivacyPolicyPage() {
                 browser if you make one.
               </li>
             </ul>
-          ),
-        },
-        {
-          id: "contact-form",
-          title: "Contact form information",
-          body: (
-            <>
-              <p>
-                When the contact form is available, it asks for your name, email
-                address, inquiry category and message. We use these details to
-                read and answer your message, and to prevent spam. While the form
-                is marked as unavailable, it doesn&apos;t send us anything.
-              </p>
-              <p>
-                Please don&apos;t include passwords, verification codes or card
-                numbers.
-              </p>
-            </>
           ),
         },
         {
@@ -174,9 +156,6 @@ export default function PrivacyPolicyPage() {
           body: (
             <ul>
               <li>
-                Contact form messages: <PendingDetail field="formRetention" />
-              </li>
-              <li>
                 Call records: <PendingDetail field="callRetention" />
               </li>
               <li>
@@ -191,10 +170,10 @@ export default function PrivacyPolicyPage() {
           title: "Data security",
           body: (
             <p>
-              The contact form is designed to collect only what&apos;s needed to
-              answer you, and to turn away messages that appear to contain a card
-              number. No website or phone system is completely secure, so please
-              share as little sensitive information as possible.
+              This website has no form or account for you to enter personal
+              details into. No website or phone system is completely secure, so
+              please share as little sensitive information as possible, and never
+              tell us a password, verification code or full card number.
             </p>
           ),
         },

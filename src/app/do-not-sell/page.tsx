@@ -36,7 +36,7 @@ export default function DoNotSellPage() {
           body: (
             <>
               <p>
-                For information you&apos;ve given us by phone or in a message,
+                For information you&apos;ve given us by phone,
                 contact us and say that you want to opt out of its sale or
                 sharing.
               </p>

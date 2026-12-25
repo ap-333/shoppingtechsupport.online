@@ -117,8 +117,8 @@ export default function TermsPage() {
           body: (
             <p>
               You may read and share these pages for personal use. Please
-              don&apos;t interfere with the website, send automated messages
-              through its form or present its content as your own.
+              don&apos;t interfere with the website or present its content as your
+              own.
             </p>
           ),
         },

@@ -39,7 +39,6 @@ Also:
 - [ ] Check Google Ads eligibility before spending. Google's "Other restricted
       businesses" policy restricts ads for third-party consumer technical
       support. Good disclosures do not remove that restriction.
-- [ ] Decide whether to connect the contact form (below).
 
 ## Where things are
 
@@ -51,24 +50,12 @@ Also:
 | `src/content/` | Services, FAQ, helpdesk topics and technical guides |
 | `src/components/` | Shared components |
 | `src/app/` | Pages, sitemap, robots and social image |
-| `src/lib/` | Metadata, search, consent and form validation |
+| `src/lib/` | Metadata, search and consent |
 | `src/components/scene.tsx` | Animated service illustrations |
 | `src/styles/globals.css` | Colors, type, base styles and animation |
 
 The phone number lives only in `business.ts`. `check:launch` reports any file
 that types it in directly.
-
-## Contact form
-
-The form is disabled, with a visible notice, until `NEXT_PUBLIC_CONTACT_ENDPOINT`
-is set. The site has no server, so use a form service that accepts a JSON POST
-from the browser, allows this domain (CORS), returns a 2xx status only once it
-has accepted the message, and does its own spam filtering and rate limiting.
-Name that service in `legalDetails.dataSharing`.
-
-Fields sent: `name`, `email`, `category`, `message`, `privacyPolicyAccepted`.
-
-The browser also applies a hidden field and a minimum fill time.
 
 ## Tracking
 
@@ -93,7 +80,7 @@ https://shoppingtechsupport.online.
 Every push to `main` runs `.github/workflows/deploy.yml`, which type-checks,
 lints, builds and publishes `out/`. A failed check leaves the live site as it was.
 
-To switch on tracking or the contact form, add the matching name from
+To switch on tracking, add the matching name from
 `.env.example` under Settings > Secrets and variables > Actions > Variables, then
 run the workflow again. These values are public in the finished site.
 

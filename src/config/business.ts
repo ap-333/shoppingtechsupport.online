@@ -26,7 +26,7 @@ export const legalDetails = {
     value: null,
   },
   postalAddress: { label: "Business postal address", value: null },
-  privacyContact: { label: "Privacy request email or web form", value: null },
+  privacyContact: { label: "Privacy request email", value: null },
   governingLaw: { label: "Governing law and jurisdiction", value: null },
   effectiveDate: { label: "Policy effective date", value: null },
   serviceFees: {
@@ -35,10 +35,6 @@ export const legalDetails = {
   },
   callHandling: {
     label: "Whether calls are recorded or transcribed, and by whom",
-    value: null,
-  },
-  formRetention: {
-    label: "How long contact form messages are kept",
     value: null,
   },
   callRetention: {
