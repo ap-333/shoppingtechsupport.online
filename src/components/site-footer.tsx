@@ -18,8 +18,8 @@ export async function SiteFooter() {
     <footer className="border-t border-line bg-raised pb-24 md:pb-0">
       <div className="shell grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
-          <Logo />
-          <p className="mt-5 text-muted">{businessConfig.tagline}</p>
+          <Logo className="h-14" />
+          <p className="mt-6 text-muted">{businessConfig.tagline}</p>
           <p className="mt-5">
             <a
               href={telHref}

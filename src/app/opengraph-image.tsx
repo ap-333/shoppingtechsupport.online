@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { logoShapes } from "@/components/logo";
 import { businessConfig } from "@/config/business";
 
 export const alt = `${businessConfig.brandName}: independent online shopping assistance`;
@@ -21,15 +22,13 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 38 }}>
-          <svg width="64" height="64" viewBox="0 0 36 36" fill="none">
-            <path
-              d="M7.5 13.5h21l1.6 15.2a2.6 2.6 0 0 1-2.6 2.8h-19a2.6 2.6 0 0 1-2.6-2.8z"
-              stroke="#FFCC00"
-              strokeWidth="2.2"
-            />
-            <path d="M12 19v-6.5a6 6 0 0 1 12 0V19" stroke="#39FF14" strokeWidth="2.2" />
-            <circle cx="12" cy="20.5" r="2.6" fill="#39FF14" />
-            <circle cx="24" cy="20.5" r="2.6" fill="#39FF14" />
+          <svg width="84" height="84" viewBox="0 0 64 64" fill="none">
+            <path d={logoShapes.handle} stroke="#FFCC00" strokeWidth="4.5" />
+            <path d={logoShapes.bag} fill="#FFCC00" />
+            <path d={logoShapes.band} stroke="#000000" strokeWidth="4" />
+            <path d={logoShapes.cups} fill="#000000" />
+            <path d={logoShapes.boom} stroke="#000000" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx="32" cy="50.5" r="3.6" fill="#000000" />
           </svg>
           {businessConfig.brandName}
         </div>

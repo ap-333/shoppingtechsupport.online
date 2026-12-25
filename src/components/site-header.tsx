@@ -33,8 +33,9 @@ export function SiteHeader() {
           href="/"
           onClick={() => setOpen(false)}
           aria-label={`${businessConfig.brandName}, home`}
+          className="shrink-0"
         >
-          <Logo />
+          <Logo className="h-10 sm:h-11" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
