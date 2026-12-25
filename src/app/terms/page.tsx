@@ -1,18 +1,22 @@
 import { LegalPage, PhoneLink, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { businessConfig } from "@/config/business";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+const page: PageInfo = {
   title: "Terms and Conditions",
   description:
     "The terms for using the Shopping Tech Support website and independent phone assistance, including scope, limits and your responsibilities.",
   path: "/terms",
-});
+  crumb: "Terms and Conditions",
+  legal: true,
+};
+
+export const metadata = pageMetadata(page);
 
 export default function TermsPage() {
   return (
-    <LegalPage
+    <LegalPage page={page}
       title="Terms and Conditions"
       intro="These terms apply when you use this website or call our assistance line. Please read them before relying on our guidance."
       sections={[

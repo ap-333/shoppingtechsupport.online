@@ -10,7 +10,7 @@ export function CtaBand({
 }) {
   return (
     <section className="on-brand overflow-x-clip bg-brand text-canvas">
-      <div className="shell flex flex-col gap-8 py-16 md:py-20 lg:grid lg:grid-cols-[1.4fr_auto_1fr] lg:items-center lg:gap-12">
+      <div className="shell flex flex-col gap-6 py-11 md:py-20 lg:grid lg:grid-cols-[1.4fr_auto_1fr] lg:items-center lg:gap-12">
         <div className="max-w-2xl">
           <h2 className="text-title">{title}</h2>
           <p className="mt-4 text-lg">{text}</p>

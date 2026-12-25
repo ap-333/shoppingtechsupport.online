@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { CallButton, LinkButton } from "@/components/buttons";
 import { PageHero } from "@/components/page-hero";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = { 
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

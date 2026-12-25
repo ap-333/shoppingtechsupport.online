@@ -37,18 +37,21 @@ export const footerNav = [
   },
 ] as const;
 
-/** Every public page, used by the sitemap. */
+/**
+ * Every public page, used by the sitemap. Change `updated` when the wording of
+ * a page changes in a meaningful way, so search engines know to look again.
+ */
 export const allRoutes = [
-  "/",
-  "/about",
-  "/services",
-  "/helpdesk",
-  "/technical-assistance",
-  "/faq",
-  "/contact",
-  "/privacy-policy",
-  "/terms",
-  "/disclaimer",
-  "/advertiser-disclosure",
-  "/do-not-sell",
-] as const;
+  { path: "/", updated: "2026-12-25" },
+  { path: "/about", updated: "2026-12-25" },
+  { path: "/services", updated: "2026-12-25" },
+  { path: "/helpdesk", updated: "2026-12-25" },
+  { path: "/technical-assistance", updated: "2026-12-25" },
+  { path: "/faq", updated: "2026-12-25" },
+  { path: "/contact", updated: "2026-12-25" },
+  { path: "/privacy-policy", updated: "2026-12-25", legal: true },
+  { path: "/terms", updated: "2026-12-25", legal: true },
+  { path: "/disclaimer", updated: "2026-12-25", legal: true },
+  { path: "/advertiser-disclosure", updated: "2026-12-25", legal: true },
+  { path: "/do-not-sell", updated: "2026-12-25", legal: true },
+] satisfies { path: string; updated: string; legal?: boolean }[];

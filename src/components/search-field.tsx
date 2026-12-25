@@ -27,6 +27,7 @@ export function SearchField({
           id={id}
           type="search"
           autoComplete="off"
+          enterKeyHint="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}

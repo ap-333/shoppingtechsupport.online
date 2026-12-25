@@ -2,18 +2,23 @@ import { LegalPage, PhoneLink, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { PrivacyChoice } from "@/components/privacy-choice";
 import { trackingEnabled } from "@/config/tracking";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+const page: PageInfo = {
   title: "Do Not Sell or Share My Personal Information",
   description:
     "Opt out of advertising and analytics tags on this browser, or ask Shopping Tech Support about the sale or sharing of your personal information.",
   path: "/do-not-sell",
-});
+  crumb: "Your privacy choices",
+  legal: true,
+  exactTitle: true,
+};
+
+export const metadata = pageMetadata(page);
 
 export default function DoNotSellPage() {
   return (
-    <LegalPage
+    <LegalPage page={page}
       title="Do Not Sell or Share My Personal Information"
       intro="Use this page to opt out of advertising and analytics tags on this browser, or to ask us not to sell or share your personal information."
       sections={[

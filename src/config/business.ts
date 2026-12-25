@@ -51,6 +51,11 @@ export const legalDetails = {
   },
 } satisfies Record<string, PendingField>;
 
+/** True once every detail above has been supplied. */
+export const legalReady = Object.values<PendingField>(legalDetails).every(
+  ({ value }) => Boolean(value),
+);
+
 export type LegalField = keyof typeof legalDetails;
 
 export const telHref = `tel:${businessConfig.phoneTel}`;

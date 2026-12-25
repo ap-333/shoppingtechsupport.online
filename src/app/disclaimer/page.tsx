@@ -1,18 +1,22 @@
 import { LegalPage, PhoneLink } from "@/components/legal-page";
 import { RelationshipDiagram } from "@/components/relationship-diagram";
 import { businessConfig, footerDisclosure } from "@/config/business";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+const page: PageInfo = {
   title: "Independent Service Disclaimer",
   description:
     "Shopping Tech Support is independent and not affiliated with any retailer, marketplace, payment provider or shipping company. Read what that means.",
   path: "/disclaimer",
-});
+  crumb: "Independent Service Disclaimer",
+  legal: true,
+};
+
+export const metadata = pageMetadata(page);
 
 export default function DisclaimerPage() {
   return (
-    <LegalPage
+    <LegalPage page={page}
       title="Independent Service Disclaimer"
       intro={footerDisclosure}
       sections={[

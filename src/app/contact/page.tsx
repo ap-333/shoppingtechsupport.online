@@ -1,26 +1,30 @@
 import { CallButton } from "@/components/buttons";
 import { PageHero } from "@/components/page-hero";
 import { businessConfig, telHref } from "@/config/business";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Contact Us",
+const page: PageInfo = {
+  title: `Contact Us: ${businessConfig.phoneDisplay}`,
   description: `Call Shopping Tech Support at ${businessConfig.phoneDisplay} for independent, general guidance on online shopping navigation and technical questions.`,
   path: "/contact",
-});
+  crumb: "Contact",
+  schemaType: "ContactPage",
+};
+
+export const metadata = pageMetadata(page);
 
 export default function ContactPage() {
   return (
     <>
-      <PageHero scene="phone" title="Connect With Shopping Tech Support">
+      <PageHero page={page} scene="phone" title="Connect With Shopping Tech Support">
         <p>
           Calling is the quickest way to talk through what&apos;s on your
           screen. We&apos;re an independent service, not the support department
           of any store or platform.
         </p>
       </PageHero>
-      <div className="shell grid items-start gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
-        <section className="rounded-2xl border border-line bg-card p-6 sm:p-9">
+      <div className="shell grid items-start gap-8 py-8 md:py-20 lg:grid-cols-2 lg:gap-16">
+        <section className="rounded-2xl border border-line bg-card p-5 sm:p-9">
           <h2 className="text-2xl">Call us</h2>
           <a
             href={telHref}
@@ -32,7 +36,7 @@ export default function ContactPage() {
           <div className="mt-6">
             <CallButton
               label={`Call now, ${businessConfig.phoneDisplay}`}
-              className="w-full sm:w-auto sm:px-8"
+              className="min-h-14 w-full text-lg sm:w-auto sm:px-8"
             >
               Call Now
             </CallButton>

@@ -1,18 +1,22 @@
 import { LegalPage, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { businessConfig } from "@/config/business";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+const page: PageInfo = {
   title: "Advertiser Disclosure",
   description:
     "How Shopping Tech Support uses paid search advertising, what our ads do and don't mean, and how any compensation is disclosed.",
   path: "/advertiser-disclosure",
-});
+  crumb: "Advertiser Disclosure",
+  legal: true,
+};
+
+export const metadata = pageMetadata(page);
 
 export default function AdvertiserDisclosurePage() {
   return (
-    <LegalPage
+    <LegalPage page={page}
       title="Advertiser Disclosure"
       intro="You may have reached this website through an ad. This page explains who paid for it and what it does and doesn't mean."
       sections={[

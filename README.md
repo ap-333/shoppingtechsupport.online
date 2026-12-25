@@ -57,6 +57,19 @@ Also:
 The phone number lives only in `business.ts`. `check:launch` reports any file
 that types it in directly.
 
+## Search engines
+
+- Each page describes itself once in a `page` object, which feeds its title,
+  description, canonical address, breadcrumb and structured data.
+- `src/config/navigation.ts` lists the sitemap pages. Change `updated` when a
+  page's wording changes in a meaningful way.
+- Legal pages stay out of search results and the sitemap until every value in
+  `legalDetails` is filled in. They are then included automatically.
+- To verify ownership, add `GOOGLE_SITE_VERIFICATION` or
+  `BING_SITE_VERIFICATION` as repository variables and run the workflow again.
+- Structured data must only state confirmed facts. Never add ratings, reviews,
+  hours, prices or an address that isn't real and shown on the site.
+
 ## Tracking
 
 Copy `.env.example` to `.env.local`. All IDs are empty by default and nothing

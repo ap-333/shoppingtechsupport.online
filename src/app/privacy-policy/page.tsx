@@ -2,18 +2,22 @@ import { LegalPage, PhoneLink, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { businessConfig } from "@/config/business";
 import { callTrackingEnabled, trackingEnabled } from "@/config/tracking";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
+const page: PageInfo = {
   title: "Privacy Policy",
   description:
-    "How Shopping Tech Support handles call information, cookies, analytics and privacy requests.",
+    "How Shopping Tech Support handles call information, cookies, analytics and privacy requests, and the choices you have about your information.",
   path: "/privacy-policy",
-});
+  crumb: "Privacy Policy",
+  legal: true,
+};
+
+export const metadata = pageMetadata(page);
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
+    <LegalPage page={page}
       title="Privacy Policy"
       intro="This policy explains what information we collect when you use this website or call us, why we collect it, and the choices you have."
       sections={[

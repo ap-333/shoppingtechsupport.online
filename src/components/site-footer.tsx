@@ -7,8 +7,8 @@ import { MotionToggle } from "./motion-toggle";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-raised pb-24 md:pb-0">
-      <div className="shell grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr]">
+    <footer className="border-t border-line bg-raised pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="shell grid gap-9 py-10 md:gap-12 md:py-14 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
           <Logo className="h-14" />
           <p className="mt-6 text-muted">{businessConfig.tagline}</p>
@@ -22,9 +22,13 @@ export function SiteFooter() {
             </a>
           </p>
         </div>
-        <div className="grid gap-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-10">
           {footerNav.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className="last:max-sm:col-span-2"
+            >
               <h2 className="text-[1rem] font-semibold tracking-normal [font-stretch:100%]">
                 {group.title}
               </h2>
@@ -33,7 +37,7 @@ export function SiteFooter() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="block py-1.5 text-[0.9375rem] leading-snug text-muted hover:text-ink"
+                      className="flex min-h-11 items-center py-1.5 text-[0.9375rem] leading-snug text-muted hover:text-ink active:text-ink md:min-h-0"
                     >
                       {label}
                     </Link>

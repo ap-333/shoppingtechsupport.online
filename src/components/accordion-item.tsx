@@ -3,15 +3,17 @@ import { ChevronDown } from "lucide-react";
 
 /** Native disclosure widget: keyboard and screen-reader support built in. */
 export function AccordionItem({
+  id,
   title,
   children,
 }: {
+  id?: string;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <details className="group border-b border-line last:border-b-0">
-      <summary className="flex min-h-16 items-center justify-between gap-5 px-5 py-4 font-semibold hover:bg-elevated sm:px-6">
+    <details id={id} className="group border-b border-line last:border-b-0">
+      <summary className="flex min-h-16 items-center justify-between gap-5 px-5 py-4 font-semibold hover:bg-elevated active:bg-elevated sm:px-6">
         <h3 className="text-[1.0625rem] leading-snug font-semibold tracking-normal">
           {title}
         </h3>

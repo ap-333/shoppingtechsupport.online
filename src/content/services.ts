@@ -1,3 +1,5 @@
+import type { HelpTopicId } from "./helpdesk";
+
 export type Service = {
   id: string;
   icon: "account" | "order" | "delivery" | "technical" | "purchase" | "helpdesk";
@@ -10,6 +12,8 @@ export type Service = {
   covers: string[];
   expect: string;
   outside: string[];
+  /** Ids of helpdesk topics that answer common questions about it. */
+  topics: HelpTopicId[];
 };
 
 export const services: Service[] = [
@@ -34,6 +38,7 @@ export const services: Service[] = [
       "Recovering passwords or getting around sign-in checks",
       "Changing account details on your behalf",
     ],
+    topics: ["find-account-settings", "cannot-sign-in", "update-address"],
   },
   {
     id: "order-information",
@@ -56,6 +61,7 @@ export const services: Service[] = [
       "Canceling, changing or replacing an order",
       "Issuing refunds or approving returns",
     ],
+    topics: ["find-order-number", "order-status-meaning", "find-receipt"],
   },
   {
     id: "delivery-tracking",
@@ -78,6 +84,7 @@ export const services: Service[] = [
       "Changing a delivery date or address",
       "Confirming a package's location beyond what tracking shows",
     ],
+    topics: ["find-tracking", "tracking-status-meaning", "marked-delivered"],
   },
   {
     id: "technical-assistance",
@@ -100,6 +107,7 @@ export const services: Service[] = [
       "Fixing faults on a platform's own website or app",
       "Turning off security software or browser protections",
     ],
+    topics: ["page-not-loading", "button-not-working", "larger-text"],
   },
   {
     id: "purchase-guidance",
@@ -122,6 +130,7 @@ export const services: Service[] = [
       "Taking card numbers or changing billing information",
       "Recommending specific sellers or products",
     ],
+    topics: ["checkout-steps", "return-policy", "check-website"],
   },
   {
     id: "general-helpdesk",
@@ -144,6 +153,7 @@ export const services: Service[] = [
       "Opening or escalating cases with a platform for you",
       "Guaranteeing how a platform will respond",
     ],
+    topics: ["cannot-sign-in", "marked-delivered", "page-not-loading"],
   },
 ];
 

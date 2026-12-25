@@ -22,20 +22,33 @@ export function SiteHeader() {
         toggleRef.current?.focus();
       }
     };
+    // The page behind the menu shouldn't scroll or take focus.
+    const root = document.documentElement;
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    const desktop = window.matchMedia("(width >= 64rem)");
+    const onDesktop = () => setOpen(false);
+    root.style.overflow = "hidden";
+    behind.forEach((element) => (element.inert = true));
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      root.style.overflow = "";
+      behind.forEach((element) => (element.inert = false));
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
-      <div className="shell flex min-h-[4.5rem] items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas [@media(height<28rem)]:static">
+      <div className="shell flex min-h-16 md:min-h-[4.5rem] items-center justify-between gap-3">
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label={`${businessConfig.brandName}, home`}
           className="shrink-0"
         >
-          <Logo className="h-10 sm:h-11" />
+          <Logo className="h-11" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -65,19 +78,20 @@ export function SiteHeader() {
           <CallButton
             label={`Call now, ${businessConfig.phoneDisplay}`}
             compact
+            // Phones have the fixed call bar instead.
+            className="max-md:hidden"
           >
-            Call Now
-            <span className="hidden sm:inline"> {businessConfig.phoneDisplay}</span>
+            Call Now {businessConfig.phoneDisplay}
           </CallButton>
           <button
             ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}
-            className="grid size-11 shrink-0 place-items-center rounded-xl border border-control lg:hidden"
+            className="flex h-12 shrink-0 items-center gap-2 rounded-xl border border-control px-3.5 font-semibold active:bg-elevated lg:hidden"
           >
+            {open ? "Close" : "Menu"}
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
@@ -87,7 +101,7 @@ export function SiteHeader() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-line bg-raised lg:hidden"
+        className="h-[calc(100dvh-8.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain border-t border-line bg-raised md:h-[calc(100dvh-4.5rem)] lg:hidden"
       >
         <ul className="shell py-3">
           {[
@@ -100,7 +114,7 @@ export function SiteHeader() {
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === href ? "page" : undefined}
-                className="flex min-h-13 items-center text-lg font-medium text-muted aria-[current=page]:text-ink"
+                className="flex min-h-14 items-center text-xl font-semibold text-muted active:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
               >
                 {label}
               </Link>

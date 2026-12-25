@@ -1,29 +1,28 @@
 import { ShieldCheck } from "lucide-react";
-import { CallButton, LinkButton } from "@/components/buttons";
+import { LinkButton } from "@/components/buttons";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { technicalGuides } from "@/content/technical";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Technical Shopping Support Guides",
+const page: PageInfo = {
+  title: "Fix Common Shopping Website Problems",
   description:
-    "Simple steps for shopping pages that won't load, browser compatibility, navigation problems, accessibility settings and connection checks.",
+    "Shopping page blank, slow or not responding? Follow simple checks for browsers, connections, menus and accessibility settings, step by step.",
   path: "/technical-assistance",
-});
+  crumb: "Technical assistance",
+};
+
+export const metadata = pageMetadata(page);
 
 export default function TechnicalAssistancePage() {
   return (
     <>
-      <PageHero
+      <PageHero page={page}
         scene="technical"
         title="Technical Guidance for Everyday Online Shopping"
-        actions={
-          <>
-            <CallButton />
-            <LinkButton href="/helpdesk">Browse the helpdesk</LinkButton>
-          </>
-        }
+        call
+        actions={<LinkButton href="/helpdesk">Browse the helpdesk</LinkButton>}
       >
         <p>
           Basic checks you can do yourself when a shopping website doesn&apos;t
@@ -31,10 +30,10 @@ export default function TechnicalAssistancePage() {
         </p>
       </PageHero>
 
-      <div className="shell py-14 md:py-20">
+      <div className="shell py-8 md:py-20">
         <aside
           aria-labelledby="safety-heading"
-          className="rounded-2xl border border-line bg-raised p-6 sm:p-8"
+          className="rounded-2xl border border-line bg-raised p-5 sm:p-8"
         >
           <h2 id="safety-heading" className="flex items-center gap-3 text-xl">
             <ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-accent" />
@@ -53,7 +52,7 @@ export default function TechnicalAssistancePage() {
             <section
               key={guide.id}
               id={guide.id}
-              className="grid gap-6 border-b border-line py-12 last:border-b-0 lg:grid-cols-[1fr_1.4fr] lg:gap-20"
+              className="grid gap-5 border-b border-line py-9 md:gap-6 md:py-12 last:border-b-0 lg:grid-cols-[1fr_1.4fr] lg:gap-20"
             >
               <div>
                 <h2 className="text-[1.75rem]">{guide.title}</h2>
@@ -75,7 +74,7 @@ export default function TechnicalAssistancePage() {
           ))}
         </div>
 
-        <section className="rounded-2xl border border-line bg-card p-6 sm:p-8">
+        <section className="rounded-2xl border border-line bg-card p-5 sm:p-8">
           <h2 className="text-2xl">Guidance, not repair</h2>
           <p className="mt-4 max-w-[70ch] text-muted">
             These steps are general education. We don&apos;t repair devices or

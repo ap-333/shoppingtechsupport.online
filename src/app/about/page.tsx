@@ -1,32 +1,30 @@
-import { CallButton, LinkButton } from "@/components/buttons";
+import { LinkButton } from "@/components/buttons";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { RelationshipDiagram } from "@/components/relationship-diagram";
 import { businessConfig } from "@/config/business";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
-export const metadata = {
-  ...pageMetadata({
-    title: "About Shopping Tech Support",
-    description:
-      "Shopping Tech Support is an independent service that explains online shopping accounts, order pages and common website problems in plain language.",
-    path: "/about",
-  }),
-  title: { absolute: "About Shopping Tech Support" },
+const page: PageInfo = {
+  title: "About Shopping Tech Support",
+  description:
+    "Shopping Tech Support is an independent service that explains online shopping accounts, order pages and common website problems in plain language.",
+  path: "/about",
+  exactTitle: true,
+  crumb: "About",
+  schemaType: "AboutPage",
 };
+
+export const metadata = pageMetadata(page);
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
+      <PageHero page={page}
         scene="guide"
         title="Independent Help for Everyday Digital Shopping Questions"
-        actions={
-          <>
-            <CallButton />
-            <LinkButton href="/services">Explore Our Services</LinkButton>
-          </>
-        }
+        call
+        actions={<LinkButton href="/services">Explore Our Services</LinkButton>}
       >
         <p>
           Shopping Tech Support gives general guidance to people who are stuck
@@ -35,7 +33,7 @@ export default function AboutPage() {
       </PageHero>
 
       <article className="shell section-y">
-        <div className="mx-auto max-w-[68ch] space-y-14 text-lg [&_h2]:mb-4 [&_h2]:text-[1.75rem] [&_p]:text-muted [&_p+p]:mt-4">
+        <div className="mx-auto max-w-[68ch] space-y-9 text-[1.0625rem] md:space-y-14 md:text-lg [&_h2]:mb-3 [&_h2]:text-[1.75rem] [&_p]:text-muted [&_p+p]:mt-4">
           <section>
             <h2>What we do</h2>
             <p>
@@ -74,11 +72,11 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <div className="my-16">
+        <div className="my-10 md:my-16">
           <RelationshipDiagram />
         </div>
 
-        <div className="mx-auto max-w-[68ch] space-y-14 text-lg [&_h2]:mb-4 [&_h2]:text-[1.75rem] [&_p]:text-muted [&_p+p]:mt-4">
+        <div className="mx-auto max-w-[68ch] space-y-9 text-[1.0625rem] md:space-y-14 md:text-lg [&_h2]:mb-3 [&_h2]:text-[1.75rem] [&_p]:text-muted [&_p+p]:mt-4">
           <section>
             <h2>What independent means</h2>
             <p>

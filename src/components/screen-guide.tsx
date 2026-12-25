@@ -106,19 +106,19 @@ export function ScreenGuide() {
 
       </div>
 
-      <div className="relative mx-3 -mt-3 rounded-2xl border border-brand bg-elevated p-4 sm:mx-8 sm:p-5">
+      <div className="relative -mt-3 sm:mx-8 rounded-2xl border border-brand bg-elevated p-4 sm:p-5">
         <p aria-live="polite" className="flex min-h-13 gap-3 text-[0.9375rem] leading-snug">
           <Headset aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand" />
           {active.tip}
         </p>
-        <div role="group" aria-label="Choose an example question" className="mt-3.5 flex flex-wrap gap-2">
+        <div role="group" aria-label="Choose an example question" className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {guides.map(({ id, question }) => (
             <button
               key={id}
               type="button"
               aria-pressed={id === activeId}
               onClick={() => setActiveId(id)}
-              className="min-h-11 rounded-lg border border-control px-3 text-sm font-medium text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink"
+              className="min-h-12 rounded-lg border border-control px-3 py-2 text-left text-sm leading-tight font-medium active:bg-card sm:min-h-11 text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink"
             >
               {question}
             </button>

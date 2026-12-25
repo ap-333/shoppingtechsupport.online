@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Tracking } from "@/components/tracking";
 import { businessConfig } from "@/config/business";
 import { trackingEnabled } from "@/config/tracking";
+import { siteSchema } from "@/lib/schema";
 import "@/styles/globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -23,27 +24,27 @@ export const metadata: Metadata = {
   },
   applicationName: businessConfig.brandName,
   formatDetection: { telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
+  // Codes from Google Search Console and Bing Webmaster Tools.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#000000",
   colorScheme: "dark",
-};
-
-/** Only facts the business has supplied: no address, ratings or service area. */
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${businessConfig.website}/#organization`,
-  name: businessConfig.brandName,
-  url: businessConfig.website,
-  telephone: businessConfig.phoneTel,
-  description:
-    "Independent assistance service offering general guidance with online shopping navigation and common technical questions.",
-  parentOrganization: {
-    "@type": "Organization",
-    name: businessConfig.parentCompany,
-  },
+  // Lets the page use the full screen; safe-area padding keeps content clear.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <MobileCallBar />
         {trackingEnabled && <Tracking />}
-        <JsonLd data={organization} />
+        <JsonLd data={siteSchema} />
       </body>
     </html>
   );

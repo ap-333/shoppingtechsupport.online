@@ -13,13 +13,13 @@ export type HelpTopic = {
   id: string;
   category: HelpCategoryId;
   title: string;
-  steps: string[];
+  steps: readonly string[];
   note?: string;
   /** Extra words people may search for that aren't in the text. */
   keywords: string;
 };
 
-export const helpTopics: HelpTopic[] = [
+export const helpTopics = [
   {
     id: "find-account-settings",
     category: "account",
@@ -232,4 +232,6 @@ export const helpTopics: HelpTopic[] = [
     ],
     keywords: "scam fake safe legit fraud",
   },
-];
+] as const satisfies readonly HelpTopic[];
+
+export type HelpTopicId = (typeof helpTopics)[number]["id"];

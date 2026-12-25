@@ -28,9 +28,9 @@ export function CallButton({
     <a
       href={telHref}
       aria-label={label}
-      className={`${base} ${compact ? compactSize : regular} ${onBrand ? "bg-canvas text-brand hover:bg-elevated" : "bg-brand text-canvas hover:bg-brand-hover"} ${className}`}
+      className={`${base} ${compact ? compactSize : regular} ${onBrand ? "bg-canvas text-brand hover:bg-elevated active:bg-elevated" : "bg-brand text-canvas hover:bg-brand-hover active:bg-brand-hover"} ${className}`}
     >
-      <Phone aria-hidden="true" className={`size-[1.125rem] shrink-0 ${compact ? "max-[24rem]:hidden" : ""}`} />
+      <Phone aria-hidden="true" className="size-[1.125rem] shrink-0" />
       <span>{children}</span>
     </a>
   );
@@ -48,7 +48,7 @@ export function LinkButton({
   return (
     <Link
       href={href}
-      className={`${base} ${regular} border border-control text-ink hover:border-ink hover:bg-elevated ${className}`}
+      className={`${base} ${regular} border border-control text-ink hover:border-ink hover:bg-elevated active:bg-elevated ${className}`}
     >
       {children}
     </Link>
