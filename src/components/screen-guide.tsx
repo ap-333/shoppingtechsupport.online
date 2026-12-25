@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Headset, Search, ShoppingBag, UserRound } from "lucide-react";
+import { GrowingNumber } from "./growing-number";
 
 const guides = [
   {
@@ -68,7 +69,7 @@ export function ScreenGuide() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-lg font-bold sm:text-xl">Your order</span>
             <span className={`px-1 py-0.5 ${spot("number")}`}>
-              Order number <b className="font-semibold">000-0000</b>
+              Order number <GrowingNumber className="font-semibold" />
             </span>
           </div>
 
