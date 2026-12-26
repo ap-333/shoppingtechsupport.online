@@ -1,4 +1,4 @@
-import { LegalPage, TextLink } from "@/components/legal-page";
+import { LegalPage, PhoneLink, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { businessConfig } from "@/config/business";
 import { pageMetadata, type PageInfo } from "@/lib/metadata";
@@ -56,6 +56,20 @@ export default function AdvertiserDisclosurePage() {
               Every page of this website shows our own name and states that we are
               independent. The footer on each page links to our disclaimer, terms
               and privacy information.
+            </p>
+          ),
+        },
+        {
+          id: "new-york-advertising-law",
+          title: "New York advertising law",
+          body: (
+            <p>
+              New York General Business Law sections 350 and 350-a prohibit false
+              advertising, including ads that mislead by leaving out important
+              facts. We are committed to following them, so our ads should never
+              suggest that we are another company or promise a result we
+              can&apos;t control. If you see one that does, please call{" "}
+              <PhoneLink />.
             </p>
           ),
         },

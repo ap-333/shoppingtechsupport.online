@@ -5,9 +5,20 @@
  * "to be confirmed" marker for it, and `npm run check:launch` lists it.
  * Fill these in with confirmed facts only. Never guess.
  */
+const parentCompany = "CHOWDHURY CONSULTANTS LLC";
+
+const address = {
+  street: "16811 Gothic Dr",
+  city: "Jamaica",
+  state: "NY",
+  zip: "11432-2043",
+} as const;
+
 export const businessConfig = {
   brandName: "Shopping Tech Support",
-  parentCompany: "AERONOVA GLOBAL",
+  parentCompany,
+  address,
+  addressLine: `${address.street}, ${address.city}, ${address.state} ${address.zip}`,
   website: "https://shoppingtechsupport.online",
   phoneDisplay: "(888) 417-5238",
   phoneTel: "+18884175238",
@@ -23,11 +34,15 @@ export type PendingField = { label: string; value: string | null };
 export const legalDetails = {
   legalEntity: {
     label: "Registered legal entity name and type",
-    value: null,
+    value: parentCompany,
   },
-  postalAddress: { label: "Business postal address", value: null },
+  postalAddress: { label: "Business postal address", value: businessConfig.addressLine },
   privacyContact: { label: "Privacy request email", value: null },
-  governingLaw: { label: "Governing law and jurisdiction", value: null },
+  governingLaw: {
+    label: "Governing law",
+    value:
+      "The laws of the State of New York apply to these terms and to your use of this website and service, without regard to its conflict of law rules.",
+  },
   effectiveDate: { label: "Policy effective date", value: null },
   serviceFees: {
     label: "Whether assistance is free or paid, with any prices and refund terms",

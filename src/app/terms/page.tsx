@@ -152,12 +152,54 @@ export default function TermsPage() {
           ),
         },
         {
+          id: "new-york-consumer-law",
+          title: "New York consumer protection",
+          body: (
+            <>
+              <p>
+                Our business address is in New York, and we are committed to
+                following the state&apos;s consumer protection laws. These
+                include:
+              </p>
+              <ul>
+                <li>
+                  <strong>General Business Law section 349,</strong> which
+                  prohibits unfair, deceptive or abusive business practices.
+                </li>
+                <li>
+                  <strong>General Business Law sections 350 and 350-a,</strong>{" "}
+                  which prohibit false advertising.
+                </li>
+              </ul>
+              <p>
+                Nothing in these terms takes away a right you have under these
+                laws. If you have a concern, please call us first so we can try
+                to put it right. You can also file a complaint with the{" "}
+                <a
+                  href="https://ag.ny.gov/file-complaint/consumer"
+                  className="text-link"
+                  rel="noopener"
+                >
+                  New York State Attorney General
+                </a>{" "}
+                at any time.
+              </p>
+            </>
+          ),
+        },
+        {
           id: "governing-law",
           title: "Governing law",
           body: (
-            <p>
-              <PendingDetail field="governingLaw" />
-            </p>
+            <>
+              <p>
+                <PendingDetail field="governingLaw" />
+              </p>
+              <p>
+                If you live in another state, you keep any consumer protections
+                your own state&apos;s law gives you that can&apos;t be waived.
+              </p>
+            </>
           ),
         },
         {

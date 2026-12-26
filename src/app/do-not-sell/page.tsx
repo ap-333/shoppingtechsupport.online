@@ -82,6 +82,18 @@ export default function DoNotSellPage() {
           ),
         },
         {
+          id: "new-york",
+          title: "If you live in New York",
+          body: (
+            <p>
+              New York doesn&apos;t currently have a general law giving residents
+              a right to opt out of the sale or sharing of personal information.
+              We offer the choices on this page to everyone, including New York
+              residents.
+            </p>
+          ),
+        },
+        {
           id: "gpc",
           title: "Global Privacy Control",
           body: (

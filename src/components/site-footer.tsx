@@ -55,6 +55,7 @@ export function SiteFooter() {
           {businessConfig.brandName}. Parent company:{" "}
           {businessConfig.parentCompany}.
         </p>
+        <address className="mt-1 not-italic">{businessConfig.addressLine}</address>
         <div className="mt-6">
           <MotionToggle />
         </div>

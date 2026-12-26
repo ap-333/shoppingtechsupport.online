@@ -74,6 +74,19 @@ export default function DisclaimerPage() {
           ),
         },
         {
+          id: "new-york",
+          title: "Our New York commitment",
+          body: (
+            <p>
+              {businessConfig.parentCompany} has its business address at{" "}
+              {businessConfig.addressLine}. New York General Business Law section
+              349 prohibits unfair, deceptive or abusive business practices.
+              Being clear that we are independent, and about what we can&apos;t
+              do, is part of how we follow it.
+            </p>
+          ),
+        },
+        {
           id: "scope",
           title: "The limits of our assistance",
           body: (

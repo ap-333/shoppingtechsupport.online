@@ -41,6 +41,15 @@ export default function ContactPage() {
               Call Now
             </CallButton>
           </div>
+          <h3 className="mt-8 text-lg">Business address</h3>
+          <address className="mt-2 leading-relaxed text-muted not-italic">
+            {businessConfig.parentCompany}
+            <br />
+            {businessConfig.address.street}
+            <br />
+            {businessConfig.address.city}, {businessConfig.address.state}{" "}
+            {businessConfig.address.zip}
+          </address>
         </section>
         <section className="lg:py-9">
           <h2 className="text-2xl">Before you call</h2>

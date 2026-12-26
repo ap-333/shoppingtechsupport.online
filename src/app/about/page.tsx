@@ -83,7 +83,7 @@ export default function AboutPage() {
               We are not a retailer, marketplace, payment processor or shipping
               carrier, and we are not the customer service department of one. No
               third-party platform endorses or sponsors us. Our parent company is{" "}
-              {businessConfig.parentCompany}.
+              {businessConfig.parentCompany}, based in Jamaica, New York.
             </p>
           </section>
           <section>

@@ -1,7 +1,7 @@
 # Shopping Tech Support
 
 Website for https://shoppingtechsupport.online, an independent online shopping
-assistance service. Parent company: AERONOVA GLOBAL.
+assistance service. Parent company: CHOWDHURY CONSULTANTS LLC.
 
 Built with Next.js (App Router), React, TypeScript, Tailwind CSS and Lucide icons.
 

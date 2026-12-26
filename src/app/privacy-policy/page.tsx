@@ -168,7 +168,9 @@ export default function PrivacyPolicyPage() {
               This website has no form or account for you to enter personal
               details into. No website or phone system is completely secure, so
               please share as little sensitive information as possible, and never
-              tell us a password, verification code or full card number.
+              tell us a password, verification code or full card number. The{" "}
+              <TextLink href="#new-york">New York section</TextLink> below covers
+              our security and breach notice duties.
             </p>
           ),
         },
@@ -187,6 +189,52 @@ export default function PrivacyPolicyPage() {
                 You can ask us about any of these. We may need to confirm who you
                 are first, but we will never ask for a password or verification
                 code to another company&apos;s account.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "new-york",
+          title: "New York privacy and security law",
+          body: (
+            <>
+              <p>
+                New York&apos;s SHIELD Act (General Business Law sections 899-aa
+                and 899-bb) protects certain sensitive details about New York
+                residents. The law calls these “private information”. Examples
+                are Social Security numbers, financial account numbers and the
+                sign-in details for an online account. We ask you not to give us
+                any of these.
+              </p>
+              <p>If we ever hold private information covered by that law, we will:</p>
+              <ul>
+                <li>
+                  Use reasonable administrative, technical and physical
+                  safeguards to protect it.
+                </li>
+                <li>
+                  Dispose of it securely within a reasonable time once we no
+                  longer need it.
+                </li>
+                <li>
+                  Tell affected New York residents about a breach without
+                  unreasonable delay, and within 30 days of discovering it, and
+                  notify the state agencies the law names. The law allows limited
+                  exceptions, such as a delay that law enforcement needs.
+                </li>
+              </ul>
+              <p>
+                New York doesn&apos;t currently have a general consumer privacy
+                law that gives residents a right to see, correct or delete their
+                information. You can still ask us, and we will consider your
+                request. You can also raise a concern with the{" "}
+                <a
+                  href="https://ag.ny.gov/file-complaint/consumer"
+                  className="text-link"
+                  rel="noopener"
+                >
+                  New York State Attorney General
+                </a>.
               </p>
             </>
           ),

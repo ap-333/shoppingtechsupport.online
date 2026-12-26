@@ -4,7 +4,7 @@ import { pageUrl, type PageInfo } from "./metadata";
 
 /**
  * Structured data for search engines. It states only facts the business has
- * supplied: no address, opening hours, prices, ratings or service area.
+ * supplied: no opening hours, prices, ratings or service area.
  */
 const home = pageUrl("/");
 const organizationId = `${home}#organization`;
@@ -27,6 +27,14 @@ export const siteSchema = {
       telephone: businessConfig.phoneTel,
       description:
         "Independent assistance service offering general guidance with online shopping navigation and common technical questions.",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: businessConfig.address.street,
+        addressLocality: businessConfig.address.city,
+        addressRegion: businessConfig.address.state,
+        postalCode: businessConfig.address.zip,
+        addressCountry: "US",
+      },
       parentOrganization: {
         "@type": "Organization",
         name: businessConfig.parentCompany,
