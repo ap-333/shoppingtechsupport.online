@@ -5,4 +5,7 @@
  */
 export const googleTagId: string = "AW-18430161458";
 
+/** "Contact" conversion in Google Ads, reported when a phone link is tapped. */
+export const contactConversion = `${googleTagId}/a33jCO3gtNUdELLkl9RE`;
+
 export const trackingEnabled = googleTagId !== "";

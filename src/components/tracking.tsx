@@ -1,15 +1,33 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { googleTagId } from "@/config/tracking";
+import { contactConversion, googleTagId } from "@/config/tracking";
 import { readConsent, subscribeConsent, writeConsent } from "@/lib/consent";
+
+declare global {
+  interface Window {
+    gtag_report_conversion?: (url?: string) => boolean;
+  }
+}
 
 const setup = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+        'send_to': '${contactConversion}',
+        'event_callback': callback
+    });
+    return false;
+  }
 `;
 
 /** Loads the Google tag, but only after the visitor accepts. */
@@ -19,6 +37,18 @@ export function Tracking() {
     readConsent,
     () => "denied" as const,
   );
+
+  useEffect(() => {
+    if (consent !== "granted") return;
+    // No address is passed on purpose: the link dials by itself, so a blocked
+    // or slow Google tag can never stop the call from starting.
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest?.('a[href^="tel:"]')) window.gtag_report_conversion?.();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [consent]);
 
   if (consent === null) return <ConsentBanner />;
   if (consent !== "granted") return null;

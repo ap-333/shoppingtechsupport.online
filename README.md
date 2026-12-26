@@ -77,7 +77,7 @@ The site has one Google tag, set in `src/config/tracking.ts`.
 - It loads only after a visitor accepts the cookie banner, and never when the
   browser sends a Global Privacy Control signal.
 - To test it with Google Tag Assistant, accept the banner first.
-- Conversions are set up in Google Ads. Don't count taps on a phone link as
+- Tapping any phone link reports the "Contact" conversion. It counts taps, not
   completed calls.
 
 ## Deploy

@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 {trackingEnabled
-                  ? "If you accept advertising cookies, Google Ads also receives information about your visit, which helps us measure our ads. It may be used to show you our ads on other websites."
+                  ? "If you accept advertising cookies, Google Ads also receives information about your visit, including whether you tap a phone link, which helps us measure our ads. It may be used to show you our ads on other websites."
                   : "This website doesn't currently send advertising platforms any information about what you do here."}
               </p>
             </>
