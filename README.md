@@ -72,18 +72,13 @@ that types it in directly.
 
 ## Tracking
 
-Copy `.env.example` to `.env.local`. All IDs are empty by default and nothing
-loads until one is set. Rebuild after changing them.
+The site has one Google tag, set in `src/config/tracking.ts`.
 
-- With an ID set, visitors see a consent banner. Tags load only if they accept.
-- Global Privacy Control is always treated as an opt-out.
-- Privacy and opt-out page wording changes with these settings. Review it when
-  you switch tracking on, particularly if you add tags through Tag Manager.
-- Tapping a phone link sends `phone_link_click`. This is not a completed call, so
-  do not import it as a call conversion.
-- To count real calls, create a "Calls from a website" conversion in Google Ads
-  and set `NEXT_PUBLIC_GOOGLE_ADS_ID` and `NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL`.
-  Google then shows consenting ad visitors a forwarding number.
+- It loads only after a visitor accepts the cookie banner, and never when the
+  browser sends a Global Privacy Control signal.
+- To test it with Google Tag Assistant, accept the banner first.
+- Conversions are set up in Google Ads. Don't count taps on a phone link as
+  completed calls.
 
 ## Deploy
 
@@ -93,7 +88,7 @@ https://shoppingtechsupport.online.
 Every push to `main` runs `.github/workflows/deploy.yml`, which type-checks,
 lints, builds and publishes `out/`. A failed check leaves the live site as it was.
 
-To switch on tracking, add the matching name from
+To verify the site with a search engine, add the matching name from
 `.env.example` under Settings > Secrets and variables > Actions > Variables, then
 run the workflow again. These values are public in the finished site.
 

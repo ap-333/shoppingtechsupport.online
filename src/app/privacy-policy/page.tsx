@@ -1,7 +1,7 @@
 import { LegalPage, PhoneLink, TextLink } from "@/components/legal-page";
 import { PendingDetail } from "@/components/pending-detail";
 import { businessConfig } from "@/config/business";
-import { callTrackingEnabled, trackingEnabled } from "@/config/tracking";
+import { trackingEnabled } from "@/config/tracking";
 import { pageMetadata, type PageInfo } from "@/lib/metadata";
 
 const page: PageInfo = {
@@ -75,15 +75,6 @@ export default function PrivacyPolicyPage() {
               <p>
                 Call recording: <PendingDetail field="callHandling" />
               </p>
-              {callTrackingEnabled && (
-                <p>
-                  If you accept advertising cookies, the phone number shown on
-                  this website may be replaced with a forwarding number supplied
-                  by Google. The call still reaches us. Google receives details
-                  of the call, such as its time and length, so we can measure
-                  whether an ad led to it.
-                </p>
-              )}
             </>
           ),
         },
@@ -93,14 +84,14 @@ export default function PrivacyPolicyPage() {
           body: trackingEnabled ? (
             <>
               <p>
-                We use Google tags for analytics or advertising. They load only
-                if you accept them, and they may then set cookies and send Google
+                We use a Google Ads tag. It loads only if you accept it, and it
+                may then set cookies and send Google
                 information about your visit, such as the pages you view, your
                 device and your approximate location.
               </p>
               <p>
                 If you decline, or your browser sends a Global Privacy Control
-                signal, these tags don&apos;t load. You can change your mind on
+                signal, the tag doesn&apos;t load. You can change your mind on
                 the <TextLink href="/do-not-sell">privacy choices page</TextLink>.
               </p>
             </>
@@ -130,7 +121,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 {trackingEnabled
-                  ? "If you accept advertising cookies, we may also measure whether a visit from an ad led to a call. Selecting a phone link is recorded only as a link click, not as a completed call."
+                  ? "If you accept advertising cookies, Google Ads also receives information about your visit, which helps us measure our ads. It may be used to show you our ads on other websites."
                   : "This website doesn't currently send advertising platforms any information about what you do here."}
               </p>
             </>
